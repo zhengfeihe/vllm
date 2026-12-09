@@ -37,6 +37,7 @@ def test_dfly_speculator_config_rejects_unknown_rejection_method():
         ("DecodeBenchConnector", True),
         ("NixlConnector", True),
         ("MooncakeConnector", True),
+        ("LMCacheMPConnector", True),
         ("LMCacheConnectorV1", False),
     ],
 )
@@ -54,7 +55,7 @@ def test_dfly_speculator_kv_connector_guard(monkeypatch, connector: str, allowed
         raise RuntimeError("sentinel")
 
     monkeypatch.setattr(dfly_speculator.DraftModelSpeculator, "__init__", _stop_init)
-    match = "sentinel" if allowed else "only with NixlConnector or"
+    match = "sentinel" if allowed else "only with NixlConnector,"
     with pytest.raises((RuntimeError, ValueError), match=match):
         dfly_speculator.HYV4DFlySpeculator(
             cfg,  # type: ignore[arg-type]

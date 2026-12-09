@@ -125,10 +125,11 @@ class HYV4DFlySpeculator(DraftModelSpeculator):
             "DecodeBenchConnector",
             "NixlConnector",
             "MooncakeConnector",
+            "LMCacheMPConnector",
         ):
             raise ValueError(
-                "DFly supports PD disaggregation only with NixlConnector or "
-                "MooncakeConnector"
+                "DFly supports KV transfer only with NixlConnector, "
+                "MooncakeConnector, or LMCacheMPConnector"
             )
         if (
             vllm_config.lora_config is not None
